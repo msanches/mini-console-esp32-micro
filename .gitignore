@@ -1,0 +1,13 @@
+# ROMs nunca entram no repositorio
+*.zip
+*.7z
+*.sfc
+*.smc
+*.nes
+*.gba
+*.sms
+*.gg
+*.pce
+*.cue
+*.bin
+*.chd
