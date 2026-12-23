@@ -3,11 +3,34 @@
 *.7z
 *.sfc
 *.smc
+*.fig
+*.swc
+*.gd3
+*.gd7
+*.bsx
+*.dx2
 *.nes
+*.fds
+*.unf
+*.unif
 *.gba
+*.gen
+*.smd
 *.sms
 *.gg
 *.pce
+*.rom
+*.mx1
+*.mx2
+*.dsk
+*.cas
 *.cue
 *.bin
+*.img
 *.chd
+*.pbp
+# Atencao: ROM de Mega Drive .md nao entra aqui porque *.md pegaria o README.
+# Confira manualmente antes de commitar um arquivo .md que nao seja documentacao.
+# Segredos locais
+secrets.h
+wifi_config.h

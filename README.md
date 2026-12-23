@@ -45,7 +45,7 @@ O sistema é detectado automaticamente pela extensão do arquivo (inclusive dent
 
 São **duas gravações separadas**: a página no LittleFS e o firmware.
 
-1. Abra `firmware/mini_console_micro/mini_console_micro.ino` e troque `SEU_WIFI` / `SUA_SENHA` pelos dados da sua rede 2,4 GHz.
+1. Abra `firmware/mini_console_micro/mini_console_micro.ino` e troque `SEU_WIFI` / `SUA_SENHA` pelos dados da sua rede 2,4 GHz. **Nunca commite essa alteração**: antes de publicar ou compartilhar o código, volte para os textos de exemplo.
 2. Selecione a placa em *Ferramentas → Placa → esp32_bluepad32 → ESP32-S3 Dev Board* e a porta COM correta.
 3. Em *Partition Scheme*, escolha **Minimal SPIFFS (1.9MB APP/190KB SPIFFS)**.
 4. Compile uma vez. Feche o monitor serial.
@@ -55,9 +55,23 @@ São **duas gravações separadas**: a página no LittleFS e o firmware.
 8. Ligue o BSP-D3 com **X + HOME** por 2 segundos, a partir do desligado.
 9. No navegador, abra `http://IP_DA_PLACA`, confira os botões no painel da página e escolha a sua ROM.
 
+## Testes de bring-up (aprendizagem em camadas)
+
+Antes do firmware final, a pasta `testes/` traz os três sketches que isolam cada camada, na ordem em que o projeto foi validado na bancada. Cada sketch fica na pasta com o mesmo nome dele, como o Arduino IDE exige:
+
+1. `testes/teste1_bspd3/` — pareia o BSP-D3 (X + HOME) e imprime os botões no serial. Prova o controle.
+2. `testes/teste2_servidor/` — servidor web com página embutida. Prova Wi-Fi e servidor.
+3. `testes/teste3_websocket/` — WebSocket mandando o pacote de 3 bytes para uma página simples. Prova o caminho dos botões até o navegador.
+
+Só depois vem o Teste 4, o emulador completo, que é o próprio firmware final com a página no LittleFS. Se algo falhar no conjunto, volte ao teste da camada correspondente: o erro fica isolado.
+
 ## Estrutura
 
 ```
+testes/
+├── teste1_bspd3/teste1_bspd3.ino
+├── teste2_servidor/teste2_servidor.ino
+└── teste3_websocket/teste3_websocket.ino
 firmware/mini_console_micro/
 ├── mini_console_micro.ino   # firmware: Bluepad32 + Wi-Fi + servidor + WebSocket
 └── data/
